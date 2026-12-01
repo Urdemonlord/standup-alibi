@@ -24,6 +24,14 @@ if (length < 1 || length > 180 || ENTRY.trim().length === 0) {
 if (ENTRY.includes("\n") || ENTRY.includes("\r")) {
   throw new Error("entry must be a single line");
 }
+if (
+  !ENTRY.endsWith(".") ||
+  ENTRY.slice(0, -1).includes(".") ||
+  ENTRY.includes("!") ||
+  ENTRY.includes("?")
+) {
+  throw new Error("entry must be a single sentence ending with a period");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
